@@ -20,7 +20,7 @@ buildscript{
 plugins{
     // Register `EntityAnno` plugin, but only apply on `rootProject`.
     id 'java'
-    id 'com.github.GglLfr.EntityAnno' version "$entVersion" apply false
+    id 'com.github.GlennFolker.EntityAnno' version "$entVersion" apply false
 }
 
 configure(allprojects){
@@ -56,7 +56,7 @@ configure(allprojects){
 
     dependencies{
         // Downgrade Java 9+ syntax into being available in Java 8.
-        annotationProcessor "com.github.GglLfr.EntityAnno:downgrader:$entVersion"
+        annotationProcessor "com.github.GlennFolker.EntityAnno:downgrader:$entVersion"
     }
 
     repositories{
@@ -84,7 +84,7 @@ configure(allprojects){
 
 configure(rootProject){
     // Apply `EntityAnno` plugin to integrate the annotation processors.
-    apply plugin: 'com.github.GglLfr.EntityAnno'
+    apply plugin: 'com.github.GlennFolker.EntityAnno'
 
     entityAnno{
         modName = property('Exogenesis')
@@ -98,8 +98,8 @@ configure(rootProject){
 
     dependencies{
         // Use the entity generation annotation processor.
-        compileOnly "com.github.GglLfr.EntityAnno:entity:$entVersion"
-        kapt "com.github.GglLfr.EntityAnno:entity:$entVersion"
+        compileOnly "com.github.GlennFolker.EntityAnno:entity:$entVersion"
+        kapt "com.github.GlennFolker.EntityAnno:entity:$entVersion"
 
         compileOnly "org.jetbrains:annotations:24.0.1"
 
